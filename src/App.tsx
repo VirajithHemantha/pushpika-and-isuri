@@ -88,8 +88,8 @@ function Invitation() {
             transition={{ duration: 1.5, ease: "easeInOut", delay: 0.2 }}
             className="font-sans text-[--color-vintage-text] bg-texture-paper overflow-x-hidden relative min-h-screen"
           >
-            <Toaster position="top-center" theme="light" toastOptions={{
-              style: { background: '#FAF4E7', color: '#3C2B25', border: '1px solid #B79A63' },
+            <Toaster position="top-center" theme="dark" toastOptions={{
+              style: { background: '#1C1C1C', color: '#F3ECEC', border: '1px solid #A4161A' },
             }} />
             
             <VerticalNav />
@@ -110,36 +110,36 @@ function Invitation() {
               <div id="section-wishes"><WishesSection guestName={guestName} /></div>
 
               {/* Final Section */}
-              <section className="relative bg-[#FAF4E7] py-32 px-6 flex flex-col items-center justify-center border-t border-[#B79A63]/30 overflow-hidden text-center z-20">
+              <section className="relative bg-[#1C1C1C] py-32 px-6 flex flex-col items-center justify-center border-t border-[#A4161A]/30 overflow-hidden text-center z-20">
                 
                 {/* Background Image */}
                 <div className="absolute inset-0 z-0 flex items-center justify-center">
                   <img 
                     src="/wishback.jpg" 
                     alt="Vintage Sketch" 
-                    className="w-full h-full object-cover opacity-[0.15] mix-blend-multiply" 
+                    className="w-full h-full object-cover opacity-[0.12] invert mix-blend-screen" 
                   />
                 </div>
 
-                <div className="absolute inset-2 border border-[#B79A63]/30 pointer-events-none z-10"></div>
+                <div className="absolute inset-2 border border-[#A4161A]/30 pointer-events-none z-10"></div>
                 <div className="vintage-corners absolute inset-6 opacity-60 z-10 pointer-events-none"></div>
                 
                 <div className="relative z-20 flex flex-col items-center">
                 
-                <h2 className="font-serif text-3xl md:text-5xl text-[#3C2B25] uppercase tracking-widest mb-6">
+                <h2 className="font-serif text-3xl md:text-5xl text-[#F3ECEC] uppercase tracking-widest mb-6">
                   {WEDDING.groom.firstName} & {WEDDING.bride.firstName}
                 </h2>
                 
-                <p className="font-sans text-sm md:text-base tracking-[0.3em] uppercase text-[#7D3942] mb-12">
+                <p className="font-sans text-sm md:text-base tracking-[0.3em] uppercase text-[#E63946] mb-12">
                   {WEDDING.dateShort}
                 </p>
                 
-                <p className="font-serif italic text-2xl md:text-4xl text-[#3C2B25]">
+                <p className="font-serif italic text-2xl md:text-4xl text-[#F3ECEC]">
                   With love, always
                 </p>
                 
                 <div className="w-16 h-16 mt-12 opacity-80">
-                  <svg viewBox="0 0 100 100" className="w-10 h-10 fill-none stroke-[#7B8067] mx-auto" strokeWidth="1.5">
+                  <svg viewBox="0 0 100 100" className="w-10 h-10 fill-none stroke-[#A4161A] mx-auto" strokeWidth="1.5">
                      <path d="M50 90 Q 50 50 10 30 Q 30 10 50 40 Q 70 10 90 30 Q 50 50 50 90" />
                      <path d="M50 90 Q 50 60 25 50 Q 40 30 50 60 Q 60 30 75 50 Q 50 60 50 90" />
                   </svg>
@@ -147,7 +147,7 @@ function Invitation() {
                 
                 </div>
 
-                <img src="/11.png" alt="" className="absolute bottom-4 right-8 w-20 h-auto opacity-70 -rotate-12 mix-blend-multiply pointer-events-none z-10" />
+                <img src="/11.png" alt="" className="absolute bottom-4 right-8 w-20 h-auto opacity-70 -rotate-12 pointer-events-none z-10" />
               </section>
             </main>
 

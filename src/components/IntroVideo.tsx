@@ -21,14 +21,14 @@ export function IntroVideo({ onComplete }: { onComplete: () => void }) {
       </video>
       
       <div className="relative z-10 flex flex-col items-center p-6 text-center">
-         <h1 className="font-serif text-4xl md:text-6xl text-[#FAF4E7] tracking-widest uppercase opacity-90 drop-shadow-2xl">
+         <h1 className="font-serif text-4xl md:text-6xl text-[#FFFFFF] tracking-widest uppercase opacity-90 drop-shadow-2xl">
            You are welcome
          </h1>
       </div>
 
       <button
         onClick={onComplete}
-        className="absolute bottom-12 text-[#FAF4E7] font-sans text-xs tracking-widest uppercase opacity-70 hover:opacity-100 transition-opacity z-20 border-b border-[#FAF4E7]/30 pb-1"
+        className="absolute bottom-12 text-[#FFFFFF] font-sans text-xs tracking-widest uppercase opacity-70 hover:opacity-100 transition-opacity z-20 border-b border-[#FFFFFF]/30 pb-1"
       >
         Skip Video
       </button>

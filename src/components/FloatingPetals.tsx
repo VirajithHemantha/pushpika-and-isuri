@@ -22,7 +22,7 @@ export const FloatingPetals: React.FC<FloatingPetalsProps> = ({ count = 12, maxD
 
   useEffect(() => {
     // Vintage petal colors: dusty rose, burgundy, ivory
-    const colors = ['#B98B82', '#681F2B', '#FAF4E7'];
+    const colors = ['#A4161A', '#D0182B', '#3A3A3A'];
     
     const newPetals = Array.from({ length: count }).map((_, i) => ({
       id: i,

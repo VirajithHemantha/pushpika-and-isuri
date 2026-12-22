@@ -32,13 +32,14 @@ export const WEDDING = {
   },
 } as const;
 
-// Google Apps Script Web App URL (set VITE_GOOGLE_APPS_SCRIPT_URL in .env / hosting env vars)
-export const APPS_SCRIPT_URL = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL || '';
+// Google Apps Script Web App URL (RSVP + Wishes -> Google Sheet)
+export const APPS_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbxZp3BsFhkvB95XjgdISJqZVLM43wwtLSck54UPJncv0rtXPGbLbd9JYbqC7eKERYVz/exec';
 
 /** Send a row to the Google Sheet via the Apps Script web app. */
 export async function submitToSheet(sheet: 'RSVP' | 'WISHES', data: Record<string, string>) {
   if (!APPS_SCRIPT_URL) {
-    throw new Error('VITE_GOOGLE_APPS_SCRIPT_URL is not configured');
+    throw new Error('Apps Script URL is not configured');
   }
   const body = new URLSearchParams({ sheet, ...data });
   // no-cors: Apps Script does not return CORS headers for POST; the request still reaches the sheet.

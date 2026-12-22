@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 export function Venue() {
   return (
-    <section className="min-h-screen bg-[#F3E9D5] flex flex-col items-center justify-center relative overflow-hidden py-32 px-6 border-t border-[#B79A63]/30">
+    <section className="min-h-screen bg-[#0B0B0B] flex flex-col items-center justify-center relative overflow-hidden py-32 px-6 border-t border-[#A4161A]/30">
       <div className="absolute inset-0 bg-texture-paper opacity-50 mix-blend-multiply pointer-events-none"></div>
 
       <motion.div
@@ -19,11 +19,11 @@ export function Venue() {
           <img 
             src="/vintage.jpg" 
             alt={WEDDING.venue.name} 
-            className="w-full h-auto drop-shadow-[0_15px_35px_rgba(60,43,37,0.15)]"
+            className="w-full h-auto drop-shadow-[0_15px_35px_rgba(0,0,0,0.6)]"
           />
 
           {/* Burgundy Label Overlay */}
-          <div className="absolute -bottom-4 md:-bottom-8 right-4 md:right-8 bg-[#681F2B] text-[#FAF4E7] px-8 py-6 md:px-12 md:py-8 shadow-xl flex flex-col items-center text-center border border-[#7D3942]">
+          <div className="absolute -bottom-4 md:-bottom-8 right-4 md:right-8 bg-[#D0182B] text-[#FFFFFF] px-8 py-6 md:px-12 md:py-8 shadow-xl flex flex-col items-center text-center border border-[#E63946]">
             <p className="font-sans text-[10px] md:text-xs tracking-[0.4em] uppercase mb-4 opacity-80">
               The Venue
             </p>
@@ -40,7 +40,7 @@ export function Venue() {
               href={WEDDING.venue.mapsUrl} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 border-b border-[#B79A63] pb-1 text-[#B79A63] font-sans text-xs tracking-[0.2em] uppercase hover:text-[#FAF4E7] transition-colors"
+              className="group inline-flex items-center gap-2 border-b border-[#A4161A] pb-1 text-[#E63946] font-sans text-xs tracking-[0.2em] uppercase hover:text-[#FFFFFF] transition-colors"
             >
               <span>View Location</span>
               <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-2" />

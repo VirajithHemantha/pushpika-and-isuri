@@ -11,13 +11,8 @@ Sheet: https://docs.google.com/spreadsheets/d/1D1iSxycEf7g-HuWkfdCotiXfzkpKL4AuG
    - Execute as: **Me**
    - Who has access: **Anyone**
 5. Copy the Web App URL (ends with `/exec`).
-6. Local: create `.env` in the project root:
-
-   ```
-   VITE_GOOGLE_APPS_SCRIPT_URL=https://script.google.com/macros/s/XXXX/exec
-   ```
-
-   Hosting (Vercel/Netlify): add the same variable in the project's Environment Variables and redeploy.
+6. The Web App URL is hard-coded in `src/config.ts` (`APPS_SCRIPT_URL`). If you create a NEW deployment,
+   update it there. (Editing an existing deployment with a new version keeps the same URL.)
 
 Sheet columns
 - **RSVP**: Timestamp | Name | Phone | Attendance | Guests | Invited As

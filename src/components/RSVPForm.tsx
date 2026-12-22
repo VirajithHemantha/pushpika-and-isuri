@@ -49,7 +49,7 @@ export function RSVPForm({ onClose, guestName = '' }: RSVPFormProps) {
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
     >
-      <div className="absolute inset-0 bg-[#3C2B25]/60 backdrop-blur-sm" onClick={!isSubmitting ? onClose : undefined} />
+      <div className="absolute inset-0 bg-[#000000]/60 backdrop-blur-sm" onClick={!isSubmitting ? onClose : undefined} />
       
       <motion.div 
         initial={{ y: 50, scale: 0.95 }}
@@ -57,15 +57,15 @@ export function RSVPForm({ onClose, guestName = '' }: RSVPFormProps) {
         exit={{ y: 20, scale: 0.95, opacity: 0 }}
         className="w-full max-w-lg bg-texture-paper relative flex flex-col shadow-2xl overflow-hidden max-h-[90vh]"
       >
-        <div className="absolute inset-2 md:inset-4 border-2 border-[#681F2B] pointer-events-none"></div>
-        <div className="absolute inset-3 md:inset-5 border border-[#681F2B]/30 pointer-events-none"></div>
+        <div className="absolute inset-2 md:inset-4 border-2 border-[#D0182B] pointer-events-none"></div>
+        <div className="absolute inset-3 md:inset-5 border border-[#D0182B]/30 pointer-events-none"></div>
         
         <div className="relative flex justify-between items-center p-6 md:p-10 pb-4">
-          <h2 className="font-serif text-2xl md:text-3xl text-[#681F2B] uppercase tracking-widest text-center w-full">Your Response</h2>
+          <h2 className="font-serif text-2xl md:text-3xl text-[#D0182B] uppercase tracking-widest text-center w-full">Your Response</h2>
           <button 
             onClick={onClose}
             disabled={isSubmitting}
-            className="absolute right-6 md:right-10 top-6 md:top-10 text-[#3C2B25]/60 hover:text-[#681F2B] transition-colors"
+            className="absolute right-6 md:right-10 top-6 md:top-10 text-[#F3ECEC]/60 hover:text-[#D0182B] transition-colors"
           >
             <X size={24} />
           </button>
@@ -81,30 +81,30 @@ export function RSVPForm({ onClose, guestName = '' }: RSVPFormProps) {
                 className="flex flex-col gap-8 relative z-10"
               >
                 <div className="flex flex-col gap-2">
-                  <label className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase text-center">Your Name</label>
+                  <label className="font-sans text-xs tracking-[0.2em] text-[#F3ECEC] uppercase text-center">Your Name</label>
                   <input 
                     type="text" 
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-transparent border-b border-[#B79A63]/50 pb-2 text-[#3C2B25] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#681F2B] transition-colors placeholder:text-[#3C2B25]/30"
+                    className="w-full bg-transparent border-b border-[#A4161A]/50 pb-2 text-[#F3ECEC] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#D0182B] transition-colors placeholder:text-[#F3ECEC]/30"
                     placeholder="Your full name"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase text-center">Phone Number</label>
+                  <label className="font-sans text-xs tracking-[0.2em] text-[#F3ECEC] uppercase text-center">Phone Number</label>
                   <input 
                     type="tel" 
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-transparent border-b border-[#B79A63]/50 pb-2 text-[#3C2B25] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#681F2B] transition-colors placeholder:text-[#3C2B25]/30"
+                    className="w-full bg-transparent border-b border-[#A4161A]/50 pb-2 text-[#F3ECEC] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#D0182B] transition-colors placeholder:text-[#F3ECEC]/30"
                     placeholder="07X XXX XXXX"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase text-center">Number of Guests</label>
+                  <label className="font-sans text-xs tracking-[0.2em] text-[#F3ECEC] uppercase text-center">Number of Guests</label>
                   <input 
                     type="number" 
                     min="1"
@@ -112,13 +112,13 @@ export function RSVPForm({ onClose, guestName = '' }: RSVPFormProps) {
                     required
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
-                    className="w-full bg-transparent border-b border-[#B79A63]/50 pb-2 text-[#3C2B25] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#681F2B] transition-colors placeholder:text-[#3C2B25]/30"
+                    className="w-full bg-transparent border-b border-[#A4161A]/50 pb-2 text-[#F3ECEC] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#D0182B] transition-colors placeholder:text-[#F3ECEC]/30"
                     placeholder="2"
                   />
                 </div>
 
                 <div className="flex flex-col gap-4 mt-2">
-                  <label className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase text-center">Will you join us?</label>
+                  <label className="font-sans text-xs tracking-[0.2em] text-[#F3ECEC] uppercase text-center">Will you join us?</label>
                   
                   <div className="flex flex-col gap-3">
                     <button
@@ -126,8 +126,8 @@ export function RSVPForm({ onClose, guestName = '' }: RSVPFormProps) {
                       onClick={() => setAttendance('accepts')}
                       className={`w-full flex items-center justify-center p-4 border transition-all duration-300 ${
                         attendance === 'accepts' 
-                          ? 'border-[#681F2B] bg-[#681F2B]/5 text-[#681F2B]' 
-                          : 'border-[#B79A63]/50 text-[#3C2B25]/80 hover:border-[#681F2B]/50'
+                          ? 'border-[#D0182B] bg-[#D0182B]/5 text-[#D0182B]' 
+                          : 'border-[#A4161A]/50 text-[#F3ECEC]/80 hover:border-[#D0182B]/50'
                       }`}
                     >
                       <span className="font-serif italic text-lg md:text-xl">Delighted to attend</span>
@@ -138,8 +138,8 @@ export function RSVPForm({ onClose, guestName = '' }: RSVPFormProps) {
                       onClick={() => setAttendance('declines')}
                       className={`w-full flex items-center justify-center p-4 border transition-all duration-300 ${
                         attendance === 'declines' 
-                          ? 'border-[#681F2B] bg-[#681F2B]/5 text-[#681F2B]' 
-                          : 'border-[#B79A63]/50 text-[#3C2B25]/80 hover:border-[#681F2B]/50'
+                          ? 'border-[#D0182B] bg-[#D0182B]/5 text-[#D0182B]' 
+                          : 'border-[#A4161A]/50 text-[#F3ECEC]/80 hover:border-[#D0182B]/50'
                       }`}
                     >
                       <span className="font-serif italic text-lg md:text-xl">Sorry to miss it</span>
@@ -150,7 +150,7 @@ export function RSVPForm({ onClose, guestName = '' }: RSVPFormProps) {
                 <button 
                   type="submit"
                   disabled={!attendance}
-                  className="mt-6 w-full bg-[#681F2B] text-[#FAF4E7] py-4 font-sans text-xs tracking-[0.2em] uppercase hover:bg-[#7D3942] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed border border-[#681F2B]"
+                  className="mt-6 w-full bg-[#D0182B] text-[#FFFFFF] py-4 font-sans text-xs tracking-[0.2em] uppercase hover:bg-[#E63946] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed border border-[#D0182B]"
                 >
                   Send Response
                 </button>
@@ -167,11 +167,11 @@ export function RSVPForm({ onClose, guestName = '' }: RSVPFormProps) {
                   initial={{ scale: 2, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: "spring", stiffness: 100, damping: 10 }}
-                  className="w-24 h-24 rounded-full bg-[#681F2B] shadow-xl flex items-center justify-center border-2 border-[#7D3942] mb-6"
+                  className="w-24 h-24 rounded-full bg-[#D0182B] shadow-xl flex items-center justify-center border-2 border-[#E63946] mb-6"
                 >
-                   <span className="font-serif text-[#FAF4E7] text-3xl">{WEDDING.monogram}</span>
+                   <span className="font-serif text-[#FFFFFF] text-3xl">{WEDDING.monogram}</span>
                 </motion.div>
-                <p className="font-serif italic text-xl text-[#3C2B25]">Sealing your response...</p>
+                <p className="font-serif italic text-xl text-[#F3ECEC]">Sealing your response...</p>
               </motion.div>
             )}
           </AnimatePresence>

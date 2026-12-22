@@ -10,7 +10,7 @@ export function Hero({ guestName = '' }: { guestName?: string }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, delay: 0.5 }}
-        className="relative w-full max-w-4xl bg-[#F3E9D5] shadow-2xl p-6 md:p-16 flex flex-col items-center justify-center text-center mx-auto overflow-hidden"
+        className="relative w-full max-w-4xl bg-[#0B0B0B] shadow-2xl p-6 md:p-16 flex flex-col items-center justify-center text-center mx-auto overflow-hidden"
       >
         <div className="absolute inset-0 bg-texture-paper opacity-50 mix-blend-multiply pointer-events-none z-0"></div>
         
@@ -19,7 +19,7 @@ export function Hero({ guestName = '' }: { guestName?: string }) {
           <img 
             src="/heba.jpg" 
             alt="Vintage Couple Sketch" 
-            className="w-full h-full object-cover opacity-[0.15] mix-blend-multiply" 
+            className="w-full h-full object-cover opacity-[0.12] invert mix-blend-screen" 
           />
         </div>
 
@@ -31,70 +31,70 @@ export function Hero({ guestName = '' }: { guestName?: string }) {
 
         <div className="relative z-20 flex flex-col items-center max-w-2xl mx-auto w-full">
           
-          <p className="font-sans text-xs md:text-sm tracking-[0.3em] uppercase text-[#3C2B25] mb-6">
+          <p className="font-sans text-xs md:text-sm tracking-[0.3em] uppercase text-[#F3ECEC] mb-6">
             Together with their families
           </p>
 
           {guestName && (
             <div className="mb-6 flex flex-col items-center">
-              <p className="font-serif italic text-lg md:text-2xl text-[#3C2B25] max-w-xl leading-relaxed">
+              <p className="font-serif italic text-lg md:text-2xl text-[#F3ECEC] max-w-xl leading-relaxed">
                 We cordially invite{' '}
-                <span className="not-italic font-display text-2xl md:text-3xl text-[#681F2B] whitespace-nowrap">{guestName}</span>
+                <span className="not-italic font-display text-2xl md:text-3xl text-[#D0182B] whitespace-nowrap">{guestName}</span>
                 {' '}to celebrate our special day with us.
               </p>
-              <div className="w-16 h-[1px] bg-[#B79A63] mt-5" />
+              <div className="w-16 h-[1px] bg-[#A4161A] mt-5" />
             </div>
           )}
 
           {/* Top Botanical Ornament */}
           <div className="w-16 h-16 opacity-70 mb-8 flex items-center justify-center">
-            <svg viewBox="0 0 100 100" className="w-10 h-10 fill-none stroke-[#7B8067]" strokeWidth="1.5">
+            <svg viewBox="0 0 100 100" className="w-10 h-10 fill-none stroke-[#A4161A]" strokeWidth="1.5">
                <path d="M50 90 Q 50 50 10 30 Q 30 10 50 40 Q 70 10 90 30 Q 50 50 50 90" />
                <path d="M50 90 Q 50 60 25 50 Q 40 30 50 60 Q 60 30 75 50 Q 50 60 50 90" />
             </svg>
           </div>
 
-          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl uppercase font-medium leading-none text-[#681F2B] mb-2 drop-shadow-sm">
+          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl uppercase font-medium leading-none text-[#D0182B] mb-2 drop-shadow-sm">
             <span className="block mb-2">{WEDDING.groom.name}</span>
-            <span className="block font-sans normal-case text-[10px] md:text-xs tracking-[0.25em] text-[#3C2B25]/80 font-normal mb-3 md:mb-4">
+            <span className="block font-sans normal-case text-[10px] md:text-xs tracking-[0.25em] text-[#F3ECEC]/80 font-normal mb-3 md:mb-4">
               {WEDDING.groom.parents}
             </span>
-            <span className="block font-display italic text-4xl md:text-6xl text-[#B79A63] my-2 lowercase">&</span>
+            <span className="block font-display italic text-4xl md:text-6xl text-[#E63946] my-2 lowercase">&</span>
             <span className="block mt-2 md:mt-4 mb-2">{WEDDING.bride.name}</span>
-            <span className="block font-sans normal-case text-[10px] md:text-xs tracking-[0.25em] text-[#3C2B25]/80 font-normal">
+            <span className="block font-sans normal-case text-[10px] md:text-xs tracking-[0.25em] text-[#F3ECEC]/80 font-normal">
               {WEDDING.bride.parents}
             </span>
           </h1>
 
           {/* Bottom Botanical Ornament */}
           <div className="w-16 h-16 opacity-70 mt-6 mb-8 flex items-center justify-center">
-            <svg viewBox="0 0 100 100" className="w-10 h-10 fill-none stroke-[#7B8067]" strokeWidth="1.5" transform="rotate(180)">
+            <svg viewBox="0 0 100 100" className="w-10 h-10 fill-none stroke-[#A4161A]" strokeWidth="1.5" transform="rotate(180)">
                <path d="M50 90 Q 50 50 10 30 Q 30 10 50 40 Q 70 10 90 30 Q 50 50 50 90" />
             </svg>
           </div>
 
-          <div className="font-serif italic text-lg md:text-2xl text-[#3C2B25] flex flex-col items-center mb-8 gap-2">
+          <div className="font-serif italic text-lg md:text-2xl text-[#F3ECEC] flex flex-col items-center mb-8 gap-2">
             <span>Request the pleasure of your company</span>
             <span>at their {WEDDING.eventTitle}</span>
           </div>
 
-          <div className="w-24 h-[1px] bg-[#B79A63] mb-8" />
+          <div className="w-24 h-[1px] bg-[#A4161A] mb-8" />
 
-          <div className="font-sans text-sm md:text-base tracking-[0.2em] uppercase text-[#3C2B25] flex flex-col gap-2 font-medium mb-10">
+          <div className="font-sans text-sm md:text-base tracking-[0.2em] uppercase text-[#F3ECEC] flex flex-col gap-2 font-medium mb-10">
             <span>{WEDDING.dayName}</span>
-            <span className="text-xl md:text-2xl font-serif tracking-widest text-[#681F2B] my-1">{WEDDING.dateLong}</span>
+            <span className="text-xl md:text-2xl font-serif tracking-widest text-[#D0182B] my-1">{WEDDING.dateLong}</span>
             <span>{WEDDING.timeRange}</span>
           </div>
 
-          <div className="font-sans text-xs md:text-sm tracking-[0.25em] uppercase text-[#3C2B25] flex flex-col gap-1 mb-8">
-            <span className="font-medium text-[#7D3942]">{WEDDING.venue.name}</span>
+          <div className="font-sans text-xs md:text-sm tracking-[0.25em] uppercase text-[#F3ECEC] flex flex-col gap-1 mb-8">
+            <span className="font-medium text-[#E63946]">{WEDDING.venue.name}</span>
             <span className="opacity-80">{WEDDING.venue.address}</span>
           </div>
 
         </div>
 
         {/* Static decorative petals */}
-        <img src="/11.png" alt="" className="absolute bottom-6 left-6 w-24 h-auto opacity-70 -rotate-12 mix-blend-multiply pointer-events-none z-10" />
+        <img src="/11.png" alt="" className="absolute bottom-6 left-6 w-24 h-auto opacity-70 -rotate-12 pointer-events-none z-10" />
       </motion.div>
       
     </section>

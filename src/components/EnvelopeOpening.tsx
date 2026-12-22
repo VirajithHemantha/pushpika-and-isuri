@@ -31,7 +31,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart, guestName = '' }: { 
           <div className="relative w-[90%] max-w-md aspect-[4/3] flex items-center justify-center">
             {/* Envelope Back (behind card) */}
             <motion.div 
-              className="absolute inset-0 bg-[#FAF4E7] shadow-xl border border-[#E8D8BC]"
+              className="absolute inset-0 bg-[#1C1C1C] shadow-xl border border-[#2E2E2E]"
             />
             
             {/* The Card Sliding Up */}
@@ -42,9 +42,9 @@ export function EnvelopeOpening({ onComplete, onMusicStart, guestName = '' }: { 
             >
               <div className="vintage-corners-inner absolute inset-2" />
               <div className="text-center">
-                <h2 className="font-serif text-[#3C2B25] text-xl sm:text-2xl italic tracking-wider mb-2">{WEDDING.groom.firstName} & {WEDDING.bride.firstName}</h2>
+                <h2 className="font-serif text-[#F3ECEC] text-xl sm:text-2xl italic tracking-wider mb-2">{WEDDING.groom.firstName} & {WEDDING.bride.firstName}</h2>
                 {guestName && (
-                  <p className="font-sans text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#7D3942] px-6">For {guestName}</p>
+                  <p className="font-sans text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#E63946] px-6">For {guestName}</p>
                 )}
               </div>
             </motion.div>
@@ -52,8 +52,8 @@ export function EnvelopeOpening({ onComplete, onMusicStart, guestName = '' }: { 
             {/* Envelope Front Flaps (bottom, left, right) */}
             <div className="absolute inset-0 pointer-events-none">
                <svg viewBox="0 0 400 300" preserveAspectRatio="none" className="w-full h-full drop-shadow-md">
-                 <path d="M0,0 L200,150 L400,0 L400,300 L0,300 Z" fill="#FAF4E7" stroke="#E8D8BC" strokeWidth="1" />
-                 <path d="M0,0 L200,150 L400,0" fill="none" stroke="#B79A63" strokeWidth="2" strokeDasharray="4 2" />
+                 <path d="M0,0 L200,150 L400,0 L400,300 L0,300 Z" fill="#1C1C1C" stroke="#2E2E2E" strokeWidth="1" />
+                 <path d="M0,0 L200,150 L400,0" fill="none" stroke="#A4161A" strokeWidth="2" strokeDasharray="4 2" />
                </svg>
             </div>
 
@@ -66,13 +66,13 @@ export function EnvelopeOpening({ onComplete, onMusicStart, guestName = '' }: { 
             >
               <div className="absolute inset-0 backface-hidden">
                 <svg viewBox="0 0 400 180" preserveAspectRatio="none" className="w-full h-full drop-shadow-lg">
-                  <path d="M0,0 L400,0 L200,180 Z" fill="#FAF4E7" stroke="#E8D8BC" strokeWidth="1" />
-                  <path d="M0,0 L200,180 L400,0" fill="none" stroke="#B79A63" strokeWidth="1" />
+                  <path d="M0,0 L400,0 L200,180 Z" fill="#1C1C1C" stroke="#2E2E2E" strokeWidth="1" />
+                  <path d="M0,0 L200,180 L400,0" fill="none" stroke="#A4161A" strokeWidth="1" />
                 </svg>
               </div>
-              <div className="absolute inset-0 bg-[#681F2B] rotate-180" style={{ backfaceVisibility: "hidden", transform: "rotateX(180deg)" }}>
+              <div className="absolute inset-0 bg-[#D0182B] rotate-180" style={{ backfaceVisibility: "hidden", transform: "rotateX(180deg)" }}>
                 <svg viewBox="0 0 400 180" preserveAspectRatio="none" className="w-full h-full">
-                  <path d="M0,180 L400,180 L200,0 Z" fill="#681F2B" />
+                  <path d="M0,180 L400,180 L200,0 Z" fill="#D0182B" />
                 </svg>
               </div>
               
@@ -81,11 +81,11 @@ export function EnvelopeOpening({ onComplete, onMusicStart, guestName = '' }: { 
                 onClick={handleStart}
                 animate={isOpening ? { opacity: 0, scale: 0.5 } : { opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3 }}
-                className="absolute bottom-[-25px] left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-[#681F2B] shadow-lg flex items-center justify-center cursor-pointer hover:scale-105 transition-transform border border-[#7D3942]"
+                className="absolute bottom-[-25px] left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-[#D0182B] shadow-lg flex items-center justify-center cursor-pointer hover:scale-105 transition-transform border border-[#E63946]"
                 style={{ backfaceVisibility: "hidden" }}
               >
                 <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
-                  <span className="font-serif text-[#FAF4E7] text-lg">{WEDDING.monogram}</span>
+                  <span className="font-serif text-[#FFFFFF] text-lg">{WEDDING.monogram}</span>
                 </div>
               </motion.button>
             </motion.div>
@@ -98,11 +98,11 @@ export function EnvelopeOpening({ onComplete, onMusicStart, guestName = '' }: { 
               transition={{ delay: 1 }}
               className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center"
             >
-              <p className="font-sans text-xs tracking-[0.3em] text-[#3C2B25] uppercase mb-2">Open the invitation</p>
+              <p className="font-sans text-xs tracking-[0.3em] text-[#F3ECEC] uppercase mb-2">Open the invitation</p>
               <motion.div 
                 animate={{ y: [0, 5, 0] }} 
                 transition={{ repeat: Infinity, duration: 2 }}
-                className="w-[1px] h-12 bg-gradient-to-b from-[#B79A63] to-transparent"
+                className="w-[1px] h-12 bg-gradient-to-b from-[#A4161A] to-transparent"
               />
             </motion.div>
           )}

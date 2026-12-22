@@ -35,7 +35,7 @@ export function buildMessage(displayName: string, link: string): string {
 
 With joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.
 
-Please view our wedding invitation and all the event details through the link below 🌐:
+Please view our engagement invitation and all the event details through the link below 🌐:
 
 ${link}
 
@@ -90,20 +90,20 @@ export function AdminPage() {
   };
 
   const inputCls =
-    'w-full bg-[#FAF4E7] border border-[#B79A63]/60 px-4 py-3 text-[#3C2B25] font-sans text-base focus:outline-none focus:border-[#681F2B] transition-colors';
+    'w-full bg-[#1C1C1C] border border-[#A4161A]/60 px-4 py-3 text-[#F3ECEC] font-sans text-base focus:outline-none focus:border-[#D0182B] transition-colors';
   const btnBase =
     'flex items-center justify-center gap-2 px-5 py-3 font-sans text-xs tracking-[0.2em] uppercase transition-colors disabled:opacity-40 disabled:cursor-not-allowed';
 
   return (
-    <div className="min-h-screen bg-[#F3E9D5] text-[#3C2B25] py-12 px-4">
-      <Toaster position="top-center" theme="light" toastOptions={{
-        style: { background: '#FAF4E7', color: '#3C2B25', border: '1px solid #B79A63' },
+    <div className="min-h-screen bg-[#0B0B0B] text-[#F3ECEC] py-12 px-4">
+      <Toaster position="top-center" theme="dark" toastOptions={{
+        style: { background: '#1C1C1C', color: '#F3ECEC', border: '1px solid #A4161A' },
       }} />
 
-      <div className="max-w-2xl mx-auto bg-[#FAF4E7] border border-[#B79A63]/50 shadow-xl p-6 md:p-10">
-        <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-[#7D3942] text-center mb-2">Admin</p>
-        <h1 className="font-serif text-3xl md:text-4xl text-[#681F2B] text-center mb-1">Invitation Link Generator</h1>
-        <p className="font-serif italic text-center text-[#3C2B25]/70 mb-8">
+      <div className="max-w-2xl mx-auto bg-[#1C1C1C] border border-[#A4161A]/50 shadow-xl p-6 md:p-10">
+        <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-[#E63946] text-center mb-2">Admin</p>
+        <h1 className="font-serif text-3xl md:text-4xl text-[#D0182B] text-center mb-1">Invitation Link Generator</h1>
+        <p className="font-serif italic text-center text-[#F3ECEC]/70 mb-8">
           {WEDDING.groom.name} &amp; {WEDDING.bride.name}
         </p>
 
@@ -136,15 +136,15 @@ export function AdminPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 mt-2">
-            <button type="submit" className={`${btnBase} flex-1 bg-[#681F2B] text-[#FAF4E7] hover:bg-[#7D3942]`}>
+            <button type="submit" className={`${btnBase} flex-1 bg-[#D0182B] text-[#FFFFFF] hover:bg-[#E63946]`}>
               <Link2 size={16} /> Generate Link
             </button>
             <button type="button" onClick={copyLink} disabled={!generated}
-              className={`${btnBase} flex-1 border border-[#681F2B] text-[#681F2B] hover:bg-[#681F2B]/5`}>
+              className={`${btnBase} flex-1 border border-[#D0182B] text-[#D0182B] hover:bg-[#D0182B]/5`}>
               <Copy size={16} /> Copy Link Only
             </button>
             <button type="button" onClick={copyMessage} disabled={!generated}
-              className={`${btnBase} flex-1 border border-[#681F2B] text-[#681F2B] hover:bg-[#681F2B]/5`}>
+              className={`${btnBase} flex-1 border border-[#D0182B] text-[#D0182B] hover:bg-[#D0182B]/5`}>
               <MessageSquareText size={16} /> Copy Full Message
             </button>
           </div>
@@ -155,19 +155,19 @@ export function AdminPage() {
             <div>
               <p className="font-sans text-xs tracking-[0.2em] uppercase mb-2">Generated Link</p>
               <a href={generated.link} target="_blank" rel="noopener noreferrer"
-                className="block break-all bg-[#F3E9D5] border border-[#B79A63]/40 px-4 py-3 text-[#681F2B] underline">
+                className="block break-all bg-[#0B0B0B] border border-[#A4161A]/40 px-4 py-3 text-[#D0182B] underline">
                 {generated.link}
               </a>
             </div>
 
             <div>
               <p className="font-sans text-xs tracking-[0.2em] uppercase mb-2">Greeting</p>
-              <p className="font-serif text-2xl text-[#681F2B]">{buildGreeting(generated.displayName)}</p>
+              <p className="font-serif text-2xl text-[#D0182B]">{buildGreeting(generated.displayName)}</p>
             </div>
 
             <div>
               <p className="font-sans text-xs tracking-[0.2em] uppercase mb-2">Message Preview</p>
-              <pre className="whitespace-pre-wrap break-words bg-[#F3E9D5] border border-[#B79A63]/40 px-4 py-4 font-sans text-sm leading-relaxed">
+              <pre className="whitespace-pre-wrap break-words bg-[#0B0B0B] border border-[#A4161A]/40 px-4 py-4 font-sans text-sm leading-relaxed">
                 {generated.message}
               </pre>
             </div>
