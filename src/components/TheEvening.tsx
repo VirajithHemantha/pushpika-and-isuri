@@ -1,10 +1,11 @@
+import { WEDDING } from '../config';
 import { motion } from 'motion/react';
 
 export function TheEvening() {
   const schedule = [
     { 
-      event: "Ceremony", 
-      time: "6:00 PM", 
+      event: "Begins", 
+      time: WEDDING.startTime, 
       icon: (
         <svg viewBox="0 0 24 24" className="w-10 h-10 stroke-[#B79A63] fill-none" strokeWidth="1">
           <path d="M12 3 L4 9 L4 21 L20 21 L20 9 Z" />
@@ -14,8 +15,8 @@ export function TheEvening() {
       )
     },
     { 
-      event: "Reception", 
-      time: "7:30 PM", 
+      event: "Ends", 
+      time: WEDDING.endTime, 
       icon: (
         <svg viewBox="0 0 24 24" className="w-10 h-10 stroke-[#B79A63] fill-none" strokeWidth="1">
           <circle cx="12" cy="12" r="9" />
@@ -51,6 +52,9 @@ export function TheEvening() {
           <h2 className="font-serif text-3xl md:text-5xl text-[#3C2B25] uppercase tracking-[0.3em]">
             The Celebration
           </h2>
+          <p className="font-serif italic text-xl md:text-2xl text-[#681F2B] mt-6">
+            {WEDDING.eventTitle} · {WEDDING.dayName}, {WEDDING.dateLong}
+          </p>
           <div className="w-24 h-[1px] bg-[#B79A63] mx-auto mt-8" />
         </motion.div>
 

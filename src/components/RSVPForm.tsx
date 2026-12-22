@@ -2,24 +2,44 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 import { toast } from 'sonner';
+import { WEDDING, submitToSheet } from '../config';
 
 interface RSVPFormProps {
   onClose: () => void;
+  guestName?: string;
 }
 
-export function RSVPForm({ onClose }: RSVPFormProps) {
+export function RSVPForm({ onClose, guestName = '' }: RSVPFormProps) {
   const [attendance, setAttendance] = useState<'accepts' | 'declines' | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [name, setName] = useState(guestName);
+  const [phone, setPhone] = useState('');
+  const [guests, setGuests] = useState('1');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!attendance) return;
     setIsSubmitting(true);
-    
-    // Simulate seal animation
-    setTimeout(() => {
-      toast.success("Thank you for your response");
+
+    try {
+      await Promise.all([
+        submitToSheet('RSVP', {
+          name: name.trim(),
+          phone: phone.trim(),
+          guests: attendance === 'accepts' ? guests : '0',
+          attendance: attendance === 'accepts' ? 'Attending' : 'Not Attending',
+          invitedAs: guestName,
+        }),
+        // keep the seal animation visible for a moment
+        new Promise((resolve) => setTimeout(resolve, 1800)),
+      ]);
+      toast.success('Thank you for your response');
       onClose();
-    }, 2000);
+    } catch (error) {
+      console.error('RSVP submit failed:', error);
+      toast.error('Sorry, something went wrong. Please try again.');
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -65,8 +85,21 @@ export function RSVPForm({ onClose }: RSVPFormProps) {
                   <input 
                     type="text" 
                     required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     className="w-full bg-transparent border-b border-[#B79A63]/50 pb-2 text-[#3C2B25] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#681F2B] transition-colors placeholder:text-[#3C2B25]/30"
-                    placeholder="M. & Mme. Dupont"
+                    placeholder="Your full name"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase text-center">Phone Number</label>
+                  <input 
+                    type="tel" 
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="w-full bg-transparent border-b border-[#B79A63]/50 pb-2 text-[#3C2B25] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#681F2B] transition-colors placeholder:text-[#3C2B25]/30"
+                    placeholder="07X XXX XXXX"
                   />
                 </div>
 
@@ -77,6 +110,8 @@ export function RSVPForm({ onClose }: RSVPFormProps) {
                     min="1"
                     max="10"
                     required
+                    value={guests}
+                    onChange={(e) => setGuests(e.target.value)}
                     className="w-full bg-transparent border-b border-[#B79A63]/50 pb-2 text-[#3C2B25] font-serif text-xl md:text-2xl text-center focus:outline-none focus:border-[#681F2B] transition-colors placeholder:text-[#3C2B25]/30"
                     placeholder="2"
                   />
@@ -134,7 +169,7 @@ export function RSVPForm({ onClose }: RSVPFormProps) {
                   transition={{ type: "spring", stiffness: 100, damping: 10 }}
                   className="w-24 h-24 rounded-full bg-[#681F2B] shadow-xl flex items-center justify-center border-2 border-[#7D3942] mb-6"
                 >
-                   <span className="font-serif text-[#FAF4E7] text-3xl">O&A</span>
+                   <span className="font-serif text-[#FAF4E7] text-3xl">{WEDDING.monogram}</span>
                 </motion.div>
                 <p className="font-serif italic text-xl text-[#3C2B25]">Sealing your response...</p>
               </motion.div>

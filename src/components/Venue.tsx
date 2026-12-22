@@ -1,3 +1,4 @@
+import { WEDDING } from '../config';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 
@@ -17,7 +18,7 @@ export function Venue() {
         <div className="relative w-full max-w-4xl flex justify-center">
           <img 
             src="/vintage.jpg" 
-            alt="The Grand Manor" 
+            alt={WEDDING.venue.name} 
             className="w-full h-auto drop-shadow-[0_15px_35px_rgba(60,43,37,0.15)]"
           />
 
@@ -27,13 +28,16 @@ export function Venue() {
               The Venue
             </p>
             <h2 className="font-serif text-2xl md:text-4xl italic mb-2 drop-shadow-sm">
-              The Grand Manor
+              {WEDDING.venue.name}
             </h2>
-            <p className="font-sans text-xs tracking-[0.2em] uppercase mb-6 opacity-80">
-              Colombo, Sri Lanka
+            <p className="font-sans text-[10px] md:text-xs tracking-[0.2em] uppercase mb-2 opacity-80 max-w-[16rem] leading-relaxed">
+              {WEDDING.venue.address}
+            </p>
+            <p className="font-sans text-[10px] md:text-xs tracking-[0.2em] uppercase mb-6 opacity-80">
+              {WEDDING.timeRange}
             </p>
             <a 
-              href="https://maps.google.com" 
+              href={WEDDING.venue.mapsUrl} 
               target="_blank" 
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 border-b border-[#B79A63] pb-1 text-[#B79A63] font-sans text-xs tracking-[0.2em] uppercase hover:text-[#FAF4E7] transition-colors"

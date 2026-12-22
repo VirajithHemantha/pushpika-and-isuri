@@ -13,8 +13,18 @@ import { VerticalNav } from './components/VerticalNav';
 import { MusicControl } from './components/MusicControl';
 import { EnvelopeOpening } from './components/EnvelopeOpening';
 import { IntroVideo } from './components/IntroVideo';
+import { WishesSection } from './components/WishesSection';
+import { AdminPage } from './components/AdminPage';
+import { WEDDING, getGuestNameFromPath } from './config';
+
+const isAdminRoute = () => /^\/admin\/?$/i.test(window.location.pathname);
 
 export default function App() {
+  return isAdminRoute() ? <AdminPage /> : <Invitation />;
+}
+
+function Invitation() {
+  const [guestName] = useState(getGuestNameFromPath);
   const [step, setStep] = useState<'envelope' | 'video' | 'main'>('envelope');
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -63,7 +73,7 @@ export default function App() {
     <>
       <AnimatePresence mode="wait">
         {step === 'envelope' && (
-          <EnvelopeOpening onComplete={handleEnvelopeComplete} onMusicStart={handleMusicStart} />
+          <EnvelopeOpening guestName={guestName} onComplete={handleEnvelopeComplete} onMusicStart={handleMusicStart} />
         )}
         
         {step === 'video' && (
@@ -90,13 +100,14 @@ export default function App() {
             </div>
 
             <main className="relative z-10 flex flex-col w-full mx-auto md:ml-[5%] lg:ml-[8%] xl:ml-[10%] md:w-[90%] xl:w-[85%] 2xl:w-[80%]">
-              <Hero />
+              <Hero guestName={guestName} />
               <div id="section-couple"><TheCouple /></div>
               <TheDate />
               <div id="section-evening"><TheEvening /></div>
               <div id="section-venue"><Venue /></div>
               <Countdown />
-              <div id="section-rsvp"><RSVPSection /></div>
+              <div id="section-rsvp"><RSVPSection guestName={guestName} /></div>
+              <div id="section-wishes"><WishesSection guestName={guestName} /></div>
 
               {/* Final Section */}
               <section className="relative bg-[#FAF4E7] py-32 px-6 flex flex-col items-center justify-center border-t border-[#B79A63]/30 overflow-hidden text-center z-20">
@@ -116,11 +127,11 @@ export default function App() {
                 <div className="relative z-20 flex flex-col items-center">
                 
                 <h2 className="font-serif text-3xl md:text-5xl text-[#3C2B25] uppercase tracking-widest mb-6">
-                  Olivia & Alexander
+                  {WEDDING.groom.firstName} & {WEDDING.bride.firstName}
                 </h2>
                 
                 <p className="font-sans text-sm md:text-base tracking-[0.3em] uppercase text-[#7D3942] mb-12">
-                  14 · 11 · 2026
+                  {WEDDING.dateShort}
                 </p>
                 
                 <p className="font-serif italic text-2xl md:text-4xl text-[#3C2B25]">

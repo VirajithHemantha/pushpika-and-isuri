@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from 'motion/react';
 import { FloatingPetals } from './FloatingPetals';
+import { WEDDING } from '../config';
 
-export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () => void, onMusicStart?: () => void }) {
+export function EnvelopeOpening({ onComplete, onMusicStart, guestName = '' }: { onComplete: () => void, onMusicStart?: () => void, guestName?: string }) {
   const [isOpening, setIsOpening] = useState(false);
   const [showPetals, setShowPetals] = useState(false);
 
@@ -41,7 +42,10 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
             >
               <div className="vintage-corners-inner absolute inset-2" />
               <div className="text-center">
-                <h2 className="font-serif text-[#3C2B25] text-xl sm:text-2xl italic tracking-wider mb-2">Olivia & Alexander</h2>
+                <h2 className="font-serif text-[#3C2B25] text-xl sm:text-2xl italic tracking-wider mb-2">{WEDDING.groom.firstName} & {WEDDING.bride.firstName}</h2>
+                {guestName && (
+                  <p className="font-sans text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#7D3942] px-6">For {guestName}</p>
+                )}
               </div>
             </motion.div>
 
@@ -81,7 +85,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
                 style={{ backfaceVisibility: "hidden" }}
               >
                 <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
-                  <span className="font-serif text-[#FAF4E7] text-lg">O&A</span>
+                  <span className="font-serif text-[#FAF4E7] text-lg">{WEDDING.monogram}</span>
                 </div>
               </motion.button>
             </motion.div>

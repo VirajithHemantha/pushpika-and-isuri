@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { RSVPForm } from './RSVPForm';
 
-export function RSVPSection() {
+export function RSVPSection({ guestName = '' }: { guestName?: string }) {
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   return (
@@ -36,7 +36,7 @@ export function RSVPSection() {
         </p>
 
         <p className="font-sans text-xs md:text-sm tracking-[0.2em] text-[#3C2B25] uppercase mb-12 font-medium">
-          Please RSVP by 31 October 2026
+          Kindly let us know if you can join us
         </p>
 
         {/* Vintage Seal/Label Button */}
@@ -53,7 +53,7 @@ export function RSVPSection() {
 
       <AnimatePresence>
         {isFormOpen && (
-          <RSVPForm onClose={() => setIsFormOpen(false)} />
+          <RSVPForm guestName={guestName} onClose={() => setIsFormOpen(false)} />
         )}
       </AnimatePresence>
     </section>

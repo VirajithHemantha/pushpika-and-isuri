@@ -1,23 +1,24 @@
 import { useState, useEffect } from 'react';
+import { WEDDING } from '../config';
 import { motion } from 'motion/react';
 
 export function Countdown() {
   const [timeLeft, setTimeLeft] = useState({
-    days: 32,
-    hours: 8,
-    minutes: 24,
-    seconds: 18
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0
   });
 
   useEffect(() => {
-    const targetDate = new Date('2026-11-14T18:00:00').getTime();
+    const targetDate = new Date(WEDDING.startISO).getTime();
 
-    const interval = setInterval(() => {
+    const tick = () => {
       const now = new Date().getTime();
       const distance = targetDate - now;
 
       if (distance < 0) {
-        clearInterval(interval);
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
         return;
       }
 
@@ -27,7 +28,9 @@ export function Countdown() {
         minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
         seconds: Math.floor((distance % (1000 * 60)) / 1000)
       });
-    }, 1000);
+    };
+    tick();
+    const interval = setInterval(tick, 1000);
 
     return () => clearInterval(interval);
   }, []);
@@ -48,7 +51,7 @@ export function Countdown() {
       <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center">
         
         <h2 className="font-serif text-3xl md:text-4xl text-[#3C2B25] uppercase tracking-[0.2em] mb-16 text-center">
-          Until we say "I do"
+          Counting down to our {WEDDING.eventTitle}
         </h2>
 
         {/* Vintage Ornamental Frame with Clock behind it */}

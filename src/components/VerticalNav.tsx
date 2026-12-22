@@ -7,6 +7,7 @@ const navItems = [
   { id: 'section-evening', label: '02 — THE EVENING' },
   { id: 'section-venue', label: '03 — THE VENUE' },
   { id: 'section-rsvp', label: '04 — RSVP' },
+  { id: 'section-wishes', label: '05 — WISHES' },
 ];
 
 export function VerticalNav() {

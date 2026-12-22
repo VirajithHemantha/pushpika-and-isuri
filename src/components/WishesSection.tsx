@@ -1,161 +1,90 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Send, Loader2, Sparkles } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Send, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
+import { submitToSheet } from '../config';
 
-interface Wish {
-  id: string;
-  name: string;
-  message: string;
-  createdAt: Date;
-}
-
-const getRelativeTime = (date: Date) => {
-  const diff = Date.now() - date.getTime();
-  const minutes = Math.floor(diff / 60000);
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes}m ago`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.floor(hours / 24)}d ago`;
-};
-
-export const WishesSection: React.FC = () => {
-  const [wishes, setWishes] = useState<Wish[]>([]);
-  const [formData, setFormData] = useState({ name: '', message: '' });
+// Wishes are saved to the Google Sheet only; they are intentionally NOT displayed on the invitation.
+export function WishesSection({ guestName = '' }: { guestName?: string }) {
+  const [name, setName] = useState(guestName);
+  const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.message) return;
+    if (!name.trim() || !message.trim()) return;
     setIsSubmitting(true);
-
     try {
-      // Simulate network request latency
-      await new Promise(resolve => setTimeout(resolve, 800));
-
-      const newWish: Wish = {
-        id: Date.now().toString(),
-        name: formData.name,
-        message: formData.message,
-        createdAt: new Date(),
-      };
-      
-      // Prepend the new wish to the list
-      setWishes(prev => [newWish, ...prev]);
-      setFormData({ name: '', message: '' });
+      await submitToSheet('WISHES', { name: name.trim(), message: message.trim(), invitedAs: guestName });
+      setMessage('');
+      setSent(true);
+      toast.success('Thank you for your lovely wishes!');
     } catch (error) {
-      console.error('Error submitting wish: ', error);
+      console.error('Wish submit failed:', error);
+      toast.error('Sorry, something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const fieldCls =
+    'w-full bg-transparent border-b border-[#B79A63]/50 pb-2 text-[#3C2B25] font-serif text-xl text-center focus:outline-none focus:border-[#681F2B] transition-colors placeholder:text-[#3C2B25]/30';
+
   return (
-    <div className="max-w-4xl mx-auto px-6 relative py-12">
-      {/* Background ambient glow */}
-      <div className="absolute top-0 right-1/4 w-3/4 h-3/4 bg-brand-gold/10 blur-[120px] rounded-full pointer-events-none -z-10" />
+    <section className="bg-[#E8D8BC] relative flex flex-col items-center justify-center px-6 py-28 overflow-hidden border-t border-[#B79A63]/30">
+      <div className="absolute inset-0 bg-texture-paper opacity-50 mix-blend-multiply pointer-events-none"></div>
 
-      <div className="text-center mb-16 relative">
-        <Sparkles className="absolute -top-8 left-1/2 -translate-x-1/2 w-8 h-8 text-brand-gold/40 animate-pulse" />
-        <span className="text-brand-mocha uppercase tracking-[0.5em] text-[10px] font-bold mb-4 block drop-shadow-sm">
-          Guestbook
-        </span>
-        <h2 className="text-5xl sm:text-7xl font-display text-brand-mocha tracking-tight drop-shadow-sm">
-          Blessings & <span className="italic font-light text-brand-mocha">Wishes</span>
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2 }}
+        className="w-full max-w-2xl bg-[#FAF4E7] border border-[#B79A63] p-8 md:p-14 relative shadow-[0_10px_30px_rgba(60,43,37,0.1)] flex flex-col items-center text-center"
+      >
+        <div className="vintage-corners-inner absolute inset-2 pointer-events-none"></div>
+
+        <h2 className="font-serif text-3xl md:text-5xl text-[#3C2B25] uppercase tracking-[0.2em] mb-6">
+          Blessings & Wishes
         </h2>
-        <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/60 to-transparent mx-auto mt-8" />
-      </div>
+        <p className="font-serif italic text-lg md:text-xl text-[#3C2B25]/80 mb-10 max-w-md">
+          Leave a little note or a blessing for our journey ahead.
+        </p>
 
-      <div className="flex flex-col items-center">
-        
-        {/* Beautiful Centered Form Box */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-          className="w-full glass p-8 sm:p-14 rounded-[3rem] border border-white/60 shadow-[0_30px_60px_rgba(197,160,89,0.1)] relative overflow-hidden bg-white/70 backdrop-blur-3xl mb-16"
-        >
-          {/* Subtle top reflection line */}
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-gold to-transparent opacity-50" />
-
-          <form onSubmit={handleSubmit} className="space-y-8">
-            <div className="text-center mb-10">
-              <p className="text-brand-sand font-serif italic text-lg leading-relaxed max-w-lg mx-auto">
-                Leave a little note or a piece of advice for our journey ahead.
-              </p>
+        {sent ? (
+          <div className="flex flex-col items-center gap-6">
+            <p className="font-serif italic text-2xl text-[#681F2B]">Your wishes have been sent with love.</p>
+            <button
+              type="button"
+              onClick={() => setSent(false)}
+              className="font-sans text-xs tracking-[0.2em] uppercase text-[#681F2B] border-b border-[#681F2B]/50 pb-1"
+            >
+              Send another wish
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="w-full flex flex-col gap-8 relative z-10">
+            <div className="flex flex-col gap-2">
+              <label className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase">Your Name</label>
+              <input required type="text" value={name} onChange={(e) => setName(e.target.value)}
+                placeholder="Your name" className={fieldCls} />
             </div>
-
-            <div className="space-y-6">
-              <div>
-                <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-brand-sand mb-3 ml-2 text-left">Your Name</label>
-                <input
-                  required
-                  type="text"
-                  placeholder="E.g., Uncle John"
-                  className="w-full bg-white/80 px-6 py-4 rounded-full border border-stone-200/60 focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-mocha/40 outline-none transition-all duration-300 font-serif italic text-lg shadow-inner placeholder:text-stone-300 text-brand-mocha"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                />
-              </div>
-              
-              <div>
-                <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-brand-sand mb-3 ml-2 text-left">Your Message</label>
-                <textarea
-                  required
-                  placeholder="Wishing you a lifetime of happiness..."
-                  className="w-full bg-white/80 px-6 py-5 rounded-[2rem] border border-stone-200/60 focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-mocha/40 outline-none transition-all duration-300 h-36 resize-none font-serif italic text-lg shadow-inner placeholder:text-stone-300 text-brand-mocha"
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                />
-              </div>
+            <div className="flex flex-col gap-2">
+              <label className="font-sans text-xs tracking-[0.2em] text-[#3C2B25] uppercase">Your Message</label>
+              <textarea required value={message} onChange={(e) => setMessage(e.target.value)}
+                placeholder="Wishing you a lifetime of happiness..." rows={4}
+                className={`${fieldCls} resize-none`} />
             </div>
-
-            <div className="pt-4 max-w-sm mx-auto">
-              <button
-                disabled={isSubmitting}
-                type="submit"
-                className="w-full bg-brand-mocha text-brand-champagne py-5 rounded-full font-sans tracking-[0.3em] font-bold text-[11px] uppercase hover:bg-brand-mocha transition-all duration-300 shadow-[0_10px_20px_rgba(0,0,0,0.15)] hover:shadow-[0_15px_30px_rgba(0,0,0,0.25)] active:scale-[0.98] flex items-center justify-center gap-3 disabled:opacity-70"
-              >
-                {isSubmitting ? (
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                ) : (
-                  <>
-                    <Send className="w-4 h-4 text-brand-gold" />
-                    Share Blessing
-                  </>
-                )}
-              </button>
-            </div>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="mt-2 w-full bg-[#681F2B] text-[#FAF4E7] py-4 font-sans text-xs tracking-[0.2em] uppercase hover:bg-[#7D3942] transition-colors disabled:opacity-60 flex items-center justify-center gap-3 border border-[#681F2B]"
+            >
+              {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Send className="w-4 h-4" /> Send Wishes</>}
+            </button>
           </form>
-        </motion.div>
-
-        {/* Wishes List - Stacked Centrally Below */}
-        <div className="w-full space-y-6 max-h-[800px] overflow-y-auto pr-4 scrollbar-thin">
-          <AnimatePresence initial={false}>
-            {wishes.map((wish) => (
-              <motion.div
-                key={wish.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="glass p-8 sm:p-10 rounded-3xl border border-brand-gold/20 shadow-sm relative overflow-hidden group bg-white/50 backdrop-blur-sm"
-              >
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-brand-mocha/20 to-brand-gold/40 group-hover:from-brand-mocha group-hover:to-brand-gold transition-all duration-500" />
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 sm:gap-4 mb-4">
-                  <h4 className="font-display text-2xl text-brand-mocha tracking-tight pl-2">{wish.name}</h4>
-                  <span className="text-[9px] uppercase tracking-[0.2em] text-brand-sand font-bold bg-white/60 px-3 py-1 rounded-full border border-stone-100/50">
-                    {wish.createdAt ? getRelativeTime(wish.createdAt) : 'just now'}
-                  </span>
-                </div>
-                <p className="text-brand-sand font-serif italic text-lg sm:text-lg leading-relaxed pl-2">
-                  "{wish.message}"
-                </p>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
-      </div>
-    </div>
+        )}
+      </motion.div>
+    </section>
   );
-};
+}

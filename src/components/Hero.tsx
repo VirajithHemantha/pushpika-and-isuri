@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
-import { FloatingPetals } from './FloatingPetals';
+import { WEDDING } from '../config';
 
-export function Hero() {
+export function Hero({ guestName = '' }: { guestName?: string }) {
   return (
     <section className="min-h-screen relative flex items-center justify-center p-4 md:p-12 w-full overflow-hidden bg-transparent z-10">
       
@@ -35,6 +35,17 @@ export function Hero() {
             Together with their families
           </p>
 
+          {guestName && (
+            <div className="mb-6 flex flex-col items-center">
+              <p className="font-serif italic text-lg md:text-2xl text-[#3C2B25] max-w-xl leading-relaxed">
+                We cordially invite{' '}
+                <span className="not-italic font-display text-2xl md:text-3xl text-[#681F2B] whitespace-nowrap">{guestName}</span>
+                {' '}to celebrate our special day with us.
+              </p>
+              <div className="w-16 h-[1px] bg-[#B79A63] mt-5" />
+            </div>
+          )}
+
           {/* Top Botanical Ornament */}
           <div className="w-16 h-16 opacity-70 mb-8 flex items-center justify-center">
             <svg viewBox="0 0 100 100" className="w-10 h-10 fill-none stroke-[#7B8067]" strokeWidth="1.5">
@@ -43,10 +54,16 @@ export function Hero() {
             </svg>
           </div>
 
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-[5.5rem] uppercase font-medium leading-none text-[#681F2B] mb-2 drop-shadow-sm">
-            <span className="block mb-2 md:mb-4">Olivia</span>
+          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl uppercase font-medium leading-none text-[#681F2B] mb-2 drop-shadow-sm">
+            <span className="block mb-2">{WEDDING.groom.name}</span>
+            <span className="block font-sans normal-case text-[10px] md:text-xs tracking-[0.25em] text-[#3C2B25]/80 font-normal mb-3 md:mb-4">
+              {WEDDING.groom.parents}
+            </span>
             <span className="block font-display italic text-4xl md:text-6xl text-[#B79A63] my-2 lowercase">&</span>
-            <span className="block mt-2 md:mt-4">Alexander</span>
+            <span className="block mt-2 md:mt-4 mb-2">{WEDDING.bride.name}</span>
+            <span className="block font-sans normal-case text-[10px] md:text-xs tracking-[0.25em] text-[#3C2B25]/80 font-normal">
+              {WEDDING.bride.parents}
+            </span>
           </h1>
 
           {/* Bottom Botanical Ornament */}
@@ -58,20 +75,20 @@ export function Hero() {
 
           <div className="font-serif italic text-lg md:text-2xl text-[#3C2B25] flex flex-col items-center mb-8 gap-2">
             <span>Request the pleasure of your company</span>
-            <span>as they begin their journey together</span>
+            <span>at their {WEDDING.eventTitle}</span>
           </div>
 
           <div className="w-24 h-[1px] bg-[#B79A63] mb-8" />
 
           <div className="font-sans text-sm md:text-base tracking-[0.2em] uppercase text-[#3C2B25] flex flex-col gap-2 font-medium mb-10">
-            <span>Saturday</span>
-            <span className="text-xl md:text-2xl font-serif tracking-widest text-[#681F2B] my-1">14 November 2026</span>
-            <span>6:00 in the evening</span>
+            <span>{WEDDING.dayName}</span>
+            <span className="text-xl md:text-2xl font-serif tracking-widest text-[#681F2B] my-1">{WEDDING.dateLong}</span>
+            <span>{WEDDING.timeRange}</span>
           </div>
 
           <div className="font-sans text-xs md:text-sm tracking-[0.25em] uppercase text-[#3C2B25] flex flex-col gap-1 mb-8">
-            <span className="font-medium text-[#7D3942]">The Grand Manor</span>
-            <span className="opacity-80">Colombo, Sri Lanka</span>
+            <span className="font-medium text-[#7D3942]">{WEDDING.venue.name}</span>
+            <span className="opacity-80">{WEDDING.venue.address}</span>
           </div>
 
         </div>
